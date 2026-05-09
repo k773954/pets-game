@@ -30,6 +30,7 @@ body {
   font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100svh;
   padding: 24px;
 }
 
@@ -88,7 +89,6 @@ h1 {
   border: 2px solid var(--ink);
   border-radius: 8px;
   box-shadow: 0 16px 40px rgba(32, 32, 42, 0.16);
-  min-height: 260px;
   overflow: hidden;
   position: relative;
   width: 100%;
@@ -179,11 +179,20 @@ canvas {
 
 @media (max-width: 640px) {
   body {
+    align-items: start;
     padding: 14px;
+  }
+
+  .game-shell {
+    gap: 10px;
   }
 
   .topbar {
     align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(30px, 10vw, 42px);
   }
 
   .hud {
@@ -202,5 +211,9 @@ canvas {
 
   .message {
     padding: 16px;
+  }
+
+  .controls button {
+    width: 100%;
   }
 }

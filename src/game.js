@@ -25,10 +25,13 @@
   const image = new Image();
   image.src = SHEET.src;
 
+  const VIEW_W = 960;
+  const VIEW_H = 540;
+
   const state = {
     mode: "loading",
-    width: 960,
-    height: 540,
+    width: VIEW_W,
+    height: VIEW_H,
     dpr: 1,
     lastTime: 0,
     time: 0,
@@ -70,10 +73,9 @@
   }
 
   function resize() {
-    const rect = canvas.getBoundingClientRect();
     state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    state.width = Math.max(320, rect.width);
-    state.height = Math.max(220, rect.height);
+    state.width = VIEW_W;
+    state.height = VIEW_H;
     canvas.width = Math.round(state.width * state.dpr);
     canvas.height = Math.round(state.height * state.dpr);
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
